@@ -1,6 +1,7 @@
 #include <raylib.h>
 #include <math.h>
 #include <stdio.h>
+#include <stdlib.h>
 
 #if defined(PLATFORM_WEB)
 #include <emscripten/emscripten.h>
@@ -128,18 +129,41 @@ const int maxHindrances = 4;
 Hindrance hindrances[maxHindrances];
 const float towerWidth = 120.f;
 
-// Persistent high score (browser localStorage on web) ------------
+// Persistent high score (localStorage on web, a text file elsewhere) --
+#if !defined(PLATFORM_WEB)
+const char* highscoreFile = "flappy_plane_save.txt";
+#endif
+
 void LoadHighscores(void)
 {
 #if defined(PLATFORM_WEB)
 	for (int i = 0; i < TotalDifficulties; i++)
 		Highscore[i] = EM_ASM_INT({ try { return parseInt(localStorage.getItem('fpv3-best-' + $0)) || 0; } catch (e) { return 0; } }, i);
+#else
+	if (!FileExists(highscoreFile)) return;
+	char* text = LoadFileText(highscoreFile);
+	if (text == nullptr) return;
+	const char* next = text;
+	for (int i = 0; i < TotalDifficulties; i++)
+	{
+		char* end = nullptr;
+		long value = strtol(next, &end, 10);
+		if (end == next) break;
+		Highscore[i] = value > 0 ? (int)value : 0;
+		next = end;
+	}
+	UnloadFileText(text);
 #endif
 }
 void SaveHighscore(int d)
 {
 #if defined(PLATFORM_WEB)
 	EM_ASM({ try { localStorage.setItem('fpv3-best-' + $0, $1); } catch (e) {} }, d, Highscore[d]);
+#else
+	(void)d; // the file holds all three
+	char text[64];
+	snprintf(text, sizeof(text), "%d %d %d\n", Highscore[0], Highscore[1], Highscore[2]);
+	SaveFileText(highscoreFile, text);
 #endif
 }
 
