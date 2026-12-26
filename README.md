@@ -4,7 +4,7 @@
 
 A Flappy Bird style game in C++ and raylib. It started as a Programming 1 group compulsory at INN in 2025 (I wrote most of the code) and I kept poking at it after. This repo holds all three versions, one per branch.
 
-**Play it in the browser:** [sundorigin.org/play.html](https://sundorigin.org/play.html) or on [itch.io](https://rillianz.itch.io)
+**Play it in the browser:** [sundorigin.org/play.html](https://sundorigin.org/play.html) or on [itch.io](https://sundoriginstudio.itch.io/flappy-plane)
 
 | Branch | Version | What it looks like |
 | --- | --- | --- |
@@ -29,7 +29,7 @@ What's new compared with the 2025 version:
 - Easy / Normal / Hard. Changes the gap, the space between towers and the speed.
 - The gap can't jump further than the plane can actually climb. No more impossible towers. You're welcome.
 - Time based movement, so it plays the same at 60, 120 or 144 FPS (the original moved a fixed amount per frame, oops)
-- Separate high score per difficulty
+- Separate high score per difficulty, saved between sessions
 - Mute button
 
 ## Controls
@@ -44,7 +44,7 @@ What's new compared with the 2025 version:
 
 ## Build it
 
-**Windows, Visual Studio:** open `RayLibStarterTemplateEmpty.sln` and press F5. raylib is already in `lib/`. The game loads sounds from `resources/`, so run it from the project folder (that's the default in Visual Studio) or put `resources/` next to the exe when you share it. Needs raylib 5.0 or newer.
+**Windows, Visual Studio:** open `RayLibStarterTemplateEmpty.sln` and press F5. raylib 5.5 is included (the library in `lib/`, the headers and licence in `include/`). The game loads sounds from `resources/`, so run it from the project folder (that's the default in Visual Studio) or put `resources/` next to the exe when you share it.
 
 **Web (Emscripten + raylib built with `PLATFORM=PLATFORM_WEB`):**
 
@@ -63,6 +63,7 @@ src/main.cpp           the whole game
 resources/             sound effects and music
 tools/make_audio.py    makes all the sounds
 docs/                  screenshots and the gif for this readme
+include/               raylib headers and licence
 lib/                   raylib for Visual Studio
 ```
 

@@ -416,3 +416,5 @@ FodyWeavers.xsd
 *.msix
 *.msm
 *.msp
+# Local save file (high scores)
+flappy_plane_save.txt
